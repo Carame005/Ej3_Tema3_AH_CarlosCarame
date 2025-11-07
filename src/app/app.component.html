@@ -1,3 +1,11 @@
-<ion-app>
-  <ion-router-outlet></ion-router-outlet>
-</ion-app>
+<div style="text-align:center; margin-top: 2rem;">
+  <h1>Ubicación en tiempo real</h1>
+  <div *ngIf="location() as loc; else noLoc">
+    <p>Latitud: {{ loc.lat }}</p>
+    <p>Longitud: {{ loc.lng }}</p>
+  </div>
+  <ng-template #noLoc>
+    <p>Esperando permisos o ubicación...</p>
+  </ng-template>
+  <button (click)="refreshLocation()">Actualizar ubicación</button>
+</div>
